@@ -1035,6 +1035,78 @@
     renderPortrait();
     renderChat();
     renderOffers();
-  </script>
+    <div id="luna-chat-box" style="max-width: 460px; margin: 16px auto; padding: 14px; border-radius: 14px; background: #2A1647; color: #FFFFFF; border: 1px solid #C77DFF; font-family: sans-serif;">
+  <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 10px;">
+    <img src="./1797185519290.jpg" alt="Luna" style="width: 44px; height: 44px; border-radius: 50%; object-fit: cover; border: 2px solid #FF4FD8;">
+    <strong>Luna</strong>
+  </div>
+
+  <div id="luna-mensajes" style="max-height: 240px; overflow-y: auto; display: flex; flex-direction: column; gap: 8px; margin-bottom: 10px;"></div>
+
+  <form id="luna-chat-form" style="display: flex; gap: 8px;">
+    <input id="luna-input" type="text" placeholder="Escribile algo a Luna..." autocomplete="off" style="flex: 1; padding: 10px; border-radius: 8px; border: 1px solid #C77DFF; background: #180b2b; color: #FFFFFF;">
+    <button type="submit" style="padding: 10px 14px; border-radius: 8px; border: none; background: #FF4FD8; color: #FFFFFF; font-weight: bold;">Enviar</button>
+  </form>
+</div>
+
+<script>
+  const respuestasLuna = {
+    saludo: [
+      "¡Hola! Qué bueno verte por acá... n-no creas que estuve esperando que entres, solo tenía un rato libre.",
+      "¡Hola! ¿Cómo andás esta noche? Pasá y charlamos un rato."
+    ],
+    tsundere: [
+      "¿Eh? ¿Por qué decís eso? ¡N-no es que me ponga nerviosa ni nada por el estilo!",
+      "Hmph... no te confíes solo porque te responda rápido. Seguí escribiendo si tenés algo bueno que decir."
+    ],
+    default: [
+      "Mmm, interesante... contame un poco más, a ver si me convencés.",
+      "Te leo, ¿eh? No te vayas tan rápido que recién empezamos."
+    ]
+  };
+
+  function responderComoLuna(textoUsuario) {
+    const limpio = textoUsuario.toLowerCase().trim();
+    let pool = respuestasLuna.default;
+
+    if (/(hola|buenas|hey|qué tal|que tal|buenos días|buenas noches)/.test(limpio)) {
+      pool = respuestasLuna.saludo;
+    } else if (/(linda|hermosa|novia|te quiero|me gustas|enojada|tsundere)/.test(limpio)) {
+      pool = respuestasLuna.tsundere;
+    }
+
+    return pool[Math.floor(Math.random() * pool.length)];
+  }
+
+  const formLuna = document.getElementById("luna-chat-form");
+  const inputLuna = document.getElementById("luna-input");
+  const listaMensajes = document.getElementById("luna-mensajes");
+
+  function agregarBurbuja(autor, texto) {
+    const burbuja = document.createElement("div");
+    burbuja.style.padding = "8px 12px";
+    burbuja.style.borderRadius = "10px";
+    burbuja.style.background = autor === "Luna" ? "#3d1f66" : "#FF4FD8";
+    burbuja.textContent = `${autor}: ${texto}`;
+    listaMensajes.appendChild(burbuja);
+    listaMensajes.scrollTop = listaMensajes.scrollHeight;
+  }
+
+  formLuna.addEventListener("submit", (evento) => {
+    evento.preventDefault();
+    const texto = inputLuna.value.trim();
+    if (!texto) return;
+
+    agregarBurbuja("Vos", texto);
+    inputLuna.value = "";
+
+    const respuesta = responderComoLuna(texto);
+    setTimeout(() => {
+      agregarBurbuja("Luna", respuesta);
+    }, 700);
+  });
+</script>
+
+  
 </body>
 </html>
