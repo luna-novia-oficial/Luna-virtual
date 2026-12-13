@@ -507,6 +507,31 @@
     </div>
   </main>
 
+  <section id="luna-pagos-wallet-paypal" style="max-width: 460px; margin: 18px auto 0; padding: 16px; border-radius: 16px; background: #2A1647; color: #FFFFFF; border: 1px solid #C77DFF; font-family: sans-serif;">
+    <h3 style="margin: 0 0 8px; font-size: 1.05rem;">Medios de Pago para Luna</h3>
+
+    <div style="background: #180b2b; padding: 11px; border-radius: 10px; border: 1px solid rgba(140, 238, 255, 0.35); margin-bottom: 10px;">
+      <div style="font-size: 0.86rem; color: #8ceeff; font-weight: bold;">1. Cripto / Dólar Digital (USDT / USDC)</div>
+      <div style="font-size: 0.78rem; color: #d8c8eb; margin: 3px 0 6px;">Red: Polygon o BNB Smart Chain (BEP20). Sin exponer datos personales.</div>
+      <div id="walletPagoLuna" style="font-size: 0.78rem; word-break: break-all; margin-bottom: 8px;">0x2621ed0B072ea1fce77fEfDdBC9590ac19bc65Be</div>
+      <button id="btnCopiarWalletPago" type="button" style="padding: 7px 12px; border-radius: 8px; border: none; background: #FF4FD8; color: #FFFFFF; font-weight: bold; cursor: pointer; font-size: 0.82rem;">
+        Copiar Wallet
+      </button>
+      <span id="msgCopiarWalletPago" style="margin-left: 8px; font-size: 0.8rem; color: #7cf2c8;"></span>
+    </div>
+
+    <div style="background: #180b2b; padding: 11px; border-radius: 10px; border: 1px solid rgba(255, 158, 210, 0.35);">
+      <div style="font-size: 0.86rem; color: #ff9ed2; font-weight: bold;">2. PayPal (Correo de cuenta)</div>
+      <div id="correoPayPalLuna" style="font-size: 0.84rem; word-break: break-all; margin: 6px 0 8px; color: #fdf7ff;">
+        Yumi.animecafe@proton.me
+      </div>
+      <button id="btnCopiarPayPalCorreo" type="button" style="padding: 7px 12px; border-radius: 8px; border: none; background: #8ceeff; color: #191128; font-weight: bold; cursor: pointer; font-size: 0.82rem;">
+        Copiar correo PayPal
+      </button>
+      <span id="msgCopiarPayPalCorreo" style="margin-left: 8px; font-size: 0.8rem; color: #7cf2c8;"></span>
+    </div>
+  </section>
+
   <section class="container hidden" id="adminSection">
     <div class="glass-card admin-panel" style="grid-column: 1 / -1;">
       <div class="section-title">
@@ -620,6 +645,22 @@
       <input id="luna-input" type="text" placeholder="Escribile algo a Luna..." autocomplete="off" style="flex: 1; padding: 10px; border-radius: 8px; border: 1px solid #C77DFF; background: #180b2b; color: #FFFFFF;">
       <button type="submit" style="padding: 10px 14px; border-radius: 8px; border: none; background: #FF4FD8; color: #FFFFFF; font-weight: bold;">Enviar</button>
     </form>
+  </div>
+
+  <div id="luna-multi-idioma-addon" style="max-width: 460px; margin: 12px auto 0; padding: 12px 14px; border-radius: 14px; background: #180b2b; color: #FFFFFF; border: 1px solid rgba(140, 238, 255, 0.35); font-family: sans-serif;">
+    <div style="display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;">
+      <label for="luna-idioma-select" style="font-size: 0.85rem; font-weight: bold; color: #8ceeff;">
+        Idioma de Luna:
+      </label>
+      <select id="luna-idioma-select" style="padding: 6px 10px; border-radius: 8px; border: 1px solid #C77DFF; background: #2A1647; color: #FFFFFF; font-size: 0.85rem; font-weight: bold;">
+        <option value="es">Español</option>
+        <option value="en">English</option>
+        <option value="pt">Português</option>
+      </select>
+    </div>
+    <div id="luna-idioma-aviso" style="margin-top: 6px; font-size: 0.78rem; color: #d8c8eb;">
+      Luna hablará en Español (o detectará inglés/portugués si le escribís en esos idiomas).
+    </div>
   </div>
 
   <script>
@@ -1046,67 +1087,170 @@
       note.textContent = "Cambios guardados en plan y regalo.";
     });
 
+    function conectarCopiaRapida(btnId, fuenteId, msgId, textoOk) {
+      const btn = document.getElementById(btnId);
+      const fuente = document.getElementById(fuenteId);
+      const msg = document.getElementById(msgId);
+      if (!btn || !fuente) return;
+
+      btn.addEventListener("click", async () => {
+        try {
+          await navigator.clipboard.writeText(fuente.textContent.trim());
+          if (msg) msg.textContent = textoOk;
+        } catch (_err) {
+          if (msg) msg.textContent = "Mantené presionado para copiar.";
+        }
+        setTimeout(() => {
+          if (msg) msg.textContent = "";
+        }, 2500);
+      });
+    }
+
+    conectarCopiaRapida("btnCopiarWalletPago", "walletPagoLuna", "msgCopiarWalletPago", "¡Wallet copiada!");
+    conectarCopiaRapida("btnCopiarPayPalCorreo", "correoPayPalLuna", "msgCopiarPayPalCorreo", "¡Correo copiado!");
+
     renderPortrait();
     renderChat();
     renderOffers();
   </script>
 
   <script>
-    const respuestasLuna = {
-      saludo: [
-        "¡Hola! Qué bueno verte por acá... n-no creas que estuve esperando que entres, solo tenía un rato libre.",
-        "¡Hola! ¿Cómo andás esta noche? Pasá y charlamos un rato."
-      ],
-      tsundere: [
-        "¿Eh? ¿Por qué decís eso? ¡N-no es que me ponga nerviosa ni nada por el estilo!",
-        "Hmph... no te confíes solo porque te responda rápido. Seguí escribiendo si tenés algo bueno que decir."
-      ],
-      default: [
-        "Mmm, interesante... contame un poco más, a ver si me convencés.",
-        "Te leo, ¿eh? No te vayas tan rápido que recién empezamos."
-      ]
-    };
+    (function () {
+      const idiomaSelect = document.getElementById("luna-idioma-select");
+      const idiomaAviso = document.getElementById("luna-idioma-aviso");
+      const formLuna = document.getElementById("luna-chat-form");
+      const inputLuna = document.getElementById("luna-input");
+      const listaMensajes = document.getElementById("luna-mensajes");
 
-    function responderComoLuna(textoUsuario) {
-      const limpio = textoUsuario.toLowerCase().trim();
-      let pool = respuestasLuna.default;
+      if (!idiomaSelect || !formLuna || !inputLuna || !listaMensajes) return;
 
-      if (/(hola|buenas|hey|qué tal|que tal|buenos días|buenas noches)/.test(limpio)) {
-        pool = respuestasLuna.saludo;
-      } else if (/(linda|hermosa|novia|te quiero|me gustas|enojada|tsundere)/.test(limpio)) {
-        pool = respuestasLuna.tsundere;
+      const textosUI = {
+        es: {
+          placeholder: "Escribile algo a Luna...",
+          aviso: "Luna hablará en Español (o detectará inglés/portugués si le escribís en esos idiomas).",
+          yo: "Vos",
+          saludo: [
+            "¡Hola! Qué bueno verte por acá... n-no creas que estuve esperando que entres, solo tenía un rato libre.",
+            "¡Hola! ¿Cómo andás esta noche? Pasá y charlamos un rato."
+          ],
+          tsundere: [
+            "¿Eh? ¿Por qué decís eso? ¡N-no es que me ponga nerviosa ni nada por el estilo!",
+            "Hmph... no te confíes solo porque te responda rápido. Seguí escribiendo si tenés algo bueno que decir."
+          ],
+          default: [
+            "Mmm, interesante... contame un poco más, a ver si me convencés.",
+            "Te leo, ¿eh? No te vayas tan rápido que recién empezamos."
+          ]
+        },
+        en: {
+          placeholder: "Write something to Luna...",
+          aviso: "Luna will reply in English.",
+          yo: "You",
+          saludo: [
+            "Hi! Nice to see you here... d-don't think I was waiting for you, I just had some free time.",
+            "Hey there! How is your night going? Come chat for a bit."
+          ],
+          tsundere: [
+            "Huh? Why did you say that?! I-it's not like I'm blushing or anything!",
+            "Hmph... don't get cocky just because I replied fast. Keep talking if you've got something good."
+          ],
+          default: [
+            "Hmm, interesting... tell me a bit more and see if you can convince me.",
+            "I'm listening, okay? Don't run off so soon."
+          ]
+        },
+        pt: {
+          placeholder: "Escreva algo para a Luna...",
+          aviso: "A Luna vai responder em Português.",
+          yo: "Você",
+          saludo: [
+            "Oi! Que bom te ver por aqui... n-não ache que eu estava te esperando, só tinha um tempo livre.",
+            "Oi! Como está sua noite? Chega mais e vamos conversar um pouco."
+          ],
+          tsundere: [
+            "Hein? Por que você disse isso?! N-não é como se eu estivesse ficando com vergonha nem nada!",
+            "Hmph... não se ache só porque eu respondi rápido. Continue falando se tiver algo bom."
+          ],
+          default: [
+            "Hum, interessante... me conta um pouco mais pra ver se você me convence.",
+            "Tô te ouvindo, tá? Não vá embora tão rápido."
+          ]
+        }
+      };
+
+      let idiomaActual = "es";
+
+      function aplicarIdiomaUI(lang) {
+        idiomaActual = textosUI[lang] ? lang : "es";
+        inputLuna.placeholder = textosUI[idiomaActual].placeholder;
+        if (idiomaAviso) {
+          idiomaAviso.textContent = textosUI[idiomaActual].aviso;
+        }
       }
 
-      return pool[Math.floor(Math.random() * pool.length)];
-    }
+      function detectarIdiomaTexto(texto) {
+        const t = texto.toLowerCase();
+        if (/\b(hello|hi|hey|cute|love|how are you|good morning|good night)\b/.test(t)) {
+          return "en";
+        }
+        if (/\b(oi|olá|ola|tudo bem|fofa|linda|te amo|amo você|boa noite|bom dia)\b/.test(t)) {
+          return "pt";
+        }
+        return idiomaActual;
+      }
 
-    const formLuna = document.getElementById("luna-chat-form");
-    const inputLuna = document.getElementById("luna-input");
-    const listaMensajes = document.getElementById("luna-mensajes");
+      function responderMultiIdioma(textoUsuario) {
+        const lang = detectarIdiomaTexto(textoUsuario);
+        const pack = textosUI[lang] || textosUI.es;
+        const limpio = textoUsuario.toLowerCase().trim();
 
-    function agregarBurbuja(autor, texto) {
-      const burbuja = document.createElement("div");
-      burbuja.style.padding = "8px 12px";
-      burbuja.style.borderRadius = "10px";
-      burbuja.style.background = autor === "Luna" ? "#3d1f66" : "#FF4FD8";
-      burbuja.textContent = `${autor}: ${texto}`;
-      listaMensajes.appendChild(burbuja);
-      listaMensajes.scrollTop = listaMensajes.scrollHeight;
-    }
+        let pool = pack.default;
+        if (/(hola|buenas|qué tal|que tal|buenos días|buenas noches|hello|hi|hey|oi|olá|ola|bom dia|boa noite)/.test(limpio)) {
+          pool = pack.saludo;
+        } else if (/(linda|hermosa|novia|te quiero|me gustas|enojada|tsundere|cute|love|fofa|amo)/.test(limpio)) {
+          pool = pack.tsundere;
+        }
 
-    formLuna.addEventListener("submit", (evento) => {
-      evento.preventDefault();
-      const texto = inputLuna.value.trim();
-      if (!texto) return;
+        return {
+          autorEtiquetaUsuario: pack.yo,
+          texto: pool[Math.floor(Math.random() * pool.length)]
+        };
+      }
 
-      agregarBurbuja("Vos", texto);
-      inputLuna.value = "";
+      idiomaSelect.addEventListener("change", () => {
+        aplicarIdiomaUI(idiomaSelect.value);
+      });
 
-      const respuesta = responderComoLuna(texto);
-      setTimeout(() => {
-        agregarBurbuja("Luna", respuesta);
-      }, 700);
-    });
+      formLuna.addEventListener("submit", (evento) => {
+        evento.preventDefault();
+        const texto = inputLuna.value.trim();
+        if (!texto) return;
+
+        const respuestaObj = responderMultiIdioma(texto);
+
+        const burbujaUser = document.createElement("div");
+        burbujaUser.style.padding = "8px 12px";
+        burbujaUser.style.borderRadius = "10px";
+        burbujaUser.style.background = "#FF4FD8";
+        burbujaUser.textContent = `${respuestaObj.autorEtiquetaUsuario}: ${texto}`;
+        listaMensajes.appendChild(burbujaUser);
+        listaMensajes.scrollTop = listaMensajes.scrollHeight;
+
+        inputLuna.value = "";
+
+        setTimeout(() => {
+          const burbujaLuna = document.createElement("div");
+          burbujaLuna.style.padding = "8px 12px";
+          burbujaLuna.style.borderRadius = "10px";
+          burbujaLuna.style.background = "#3d1f66";
+          burbujaLuna.textContent = `Luna: ${respuestaObj.texto}`;
+          listaMensajes.appendChild(burbujaLuna);
+          listaMensajes.scrollTop = listaMensajes.scrollHeight;
+        }, 700);
+      });
+
+      aplicarIdiomaUI("es");
+    })();
   </script>
 </body>
 </html>
